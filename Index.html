@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Progress & Task Management System</title>
+    <link href="Assets/css/landingpagestyle.css" rel="stylesheet">
+<style>
+    /* Hide all pages by default */
+    .page {
+        display: none;
+    }
+    /* Only show the page with the "active" class */
+    .page.active {
+        display: block;
+    }
+</style>
+</head>
+<body>
+    <!-- this is all in the top bar-->
+    <div class="path"></div>
+    <div class="navigation_panel2"></div>
+    <div class="navigation_panel"></div>
+    <div class="logo_border"></div>
+
+    <div class="brand-container">
+        <img src="Assets/img/Logo.png" class="logo">
+        <span class="LogoText">TaskWise</span>
+    </div>
+
+    <nav class="navigation_button">
+        <a href="#home" onclick="showPage('home')">Home</a> |
+    </nav>
+
+    <div id="home" class="page active">
+        <hr>
+        <h1>Welcome to TaskWise!</h1>
+        <p>We integrated a better tracking system for our users such as the tabs on the left, we have the classes and tasks, to pay fees, and my activities.</p>
+        <p>Three tabs that greatly help students in keeping track of what they need to do in school.</p>
+    </div>
+
+    <script>
+    function showPage(pageId) {
+      // 1. Hide every element with the class "page"
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+
+      // 2. Show only the clicked page
+        document.getElementById(pageId).classList.add('active');
+    }
+    </script>
+        
+</body>
+</html>
