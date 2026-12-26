@@ -1,0 +1,135 @@
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #0B132B;
+    color: #F8FAFC;
+    min-width: 0;
+}
+
+.glass-panel {
+    background: rgba(28, 37, 65, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+    background: rgba(44, 62, 85, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 245, 212, 0.15);
+}
+
+.glass-card:hover {
+    border-color: rgba(0, 245, 212, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(0, 245, 212, 0.1);
+}
+
+.glass-nav {
+    background: rgba(11, 19, 43, 0.85);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #00F5D4 0%, #00BBF9 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-bg {
+    background: linear-gradient(135deg, #00F5D4 0%, #00BBF9 100%);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B132B;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2C3E55;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00F5D4;
+}
+
+@media (max-width: 767px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    #mobile-nav {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #mobile-nav > div:last-child {
+        min-height: 0;
+    }
+
+    header.glass-panel {
+        padding-inline: 14px;
+    }
+
+    main {
+        min-width: 0;
+        padding: 14px;
+    }
+
+    .tab-content {
+        min-width: 0;
+    }
+
+    #master-task-tbody td {
+        white-space: nowrap;
+    }
+
+    #calendar-days-grid {
+        gap: 5px;
+    }
+
+    #calendar-days-grid > div {
+        min-width: 0;
+        padding: 4px;
+    }
+
+    #auth-modal .glass-panel,
+    #modal-add-task > div,
+    #modal-add-fee > div,
+    #modal-add-goal > div {
+        max-height: calc(100svh - 24px);
+        overflow-y: auto;
+    }
+
+    #auth-modal .glass-panel {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 390px) {
+    header.glass-panel {
+        padding-inline: 10px;
+    }
+
+    header.glass-panel h2 {
+        max-width: 130px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #calendar-days-grid {
+        gap: 3px;
+    }
+
+    #calendar-days-grid > div {
+        height: 64px;
+        padding: 3px;
+    }
+}
