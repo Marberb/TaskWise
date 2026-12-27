@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
+<script>
+    // Turn away anyone who has not signed in
+    if (sessionStorage.getItem("loggedIn") !== "yes") {
+        location.replace("./Login.html");
+    }
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Progress & Task Management System</title>
@@ -158,7 +164,7 @@
                             <p class="text-[10px] text-slate-400 truncate" id="sidebar-user-strand">Grade 12 • TVL-ICT</p>
                         </div>
                     </div>
-                    <button onclick="openAuthModal()" title="Switch User / Logout" class="p-1.5 text-slate-400 hover:text-cyan-accent hover:bg-navy-700 rounded-lg transition">
+                    <button onclick="logout()" title="Log out" class="p-1.5 text-slate-400 hover:text-cyan-accent hover:bg-navy-700 rounded-lg transition">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -1590,6 +1596,12 @@
 
             saveData();
             document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        // LOG OUT
+        function logout() {
+            sessionStorage.removeItem("loggedIn");
+            location.replace("./Login.html");
         }
 
         // MODAL HELPERS

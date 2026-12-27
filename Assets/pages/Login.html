@@ -123,7 +123,7 @@
 
             <p class="error-msg" id="errorMsg" role="alert">
                 Invalid Student Number or Password.
-                Please check the required format.
+                Please try again.
             </p>
 
             <!-- LOGIN BUTTON -->
@@ -198,18 +198,13 @@ function validateLogin(event) {
     const password = document.getElementById("pass").value.trim();
     const errorMsg = document.getElementById("errorMsg");
 
-    const studentNumberRegex = /^\d{4}-\d{4}-ICP$/;
-    const passwordRegex = /^ICPSJ\d{4}-\d{2}-\d{2}$/;
-
-    if (
-        studentNumberRegex.test(studentNumber) &&
-        passwordRegex.test(password)
-    ) {
+    if (studentNumber === "0000-0000-ICP" && password === "ICPSJYYYY-MM-DD") {
 
         errorMsg.classList.remove("show");
 
-        // REDIRECT AFTER SUCCESSFUL FORMAT VALIDATION
+        // REDIRECT AFTER A SUCCESSFUL LOGIN
 
+        sessionStorage.setItem("loggedIn", "yes");
         window.location.href = "./Home.html";
 
     } else {
