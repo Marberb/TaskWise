@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TaskWise | Student Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+
+<link href="../css/loginpagestyle.css" rel="stylesheet">
+</head>
+
+<body>
+
+<main class="login-shell">
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+
+    <section class="login-card">
+
+        <!-- TASKWISE BRANDING -->
+
+        <header class="brand">
+
+            <div class="brand-icon">
+                <img src="../img/Logo.png" alt="TaskWise Logo">
+            </div>
+
+            <h1>TaskWise</h1>
+
+            <p>Student Progress &amp; Task Management System</p>
+
+        </header>
+
+        <!-- WELCOME SECTION -->
+
+        <div class="welcome">
+
+            <h2>Welcome back</h2>
+
+            <p>
+                Sign in using your student credentials to access your portal.
+            </p>
+
+        </div>
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm" onsubmit="validateLogin(event)" novalidate>
+
+            <!-- STUDENT NUMBER -->
+
+            <div class="field-group">
+
+                <label for="SNumber">Student Number</label>
+
+                <div class="input-wrap">
+
+                    <i data-lucide="id-card"></i>
+
+                    <input
+                        type="text"
+                        id="SNumber"
+                        name="SNumber"
+                        placeholder="2026-0000-ICP"
+                        autocomplete="username"
+                        autocapitalize="characters"
+                        required
+                    >
+
+                </div>
+
+                <small class="hint">
+                    Format: 2025-0000-ICP or 2026-0000-ICP
+                </small>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="field-group">
+
+                <label for="pass">Password</label>
+
+                <div class="input-wrap password-wrap">
+
+                    <i data-lucide="lock-keyhole"></i>
+
+                    <input
+                        type="password"
+                        id="pass"
+                        name="pass"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                        onclick="togglePasswordVisibility()"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+                        <i data-lucide="eye"></i>
+                    </button>
+
+                </div>
+
+                <small class="hint">
+                    Format: ICPSJYYYY-MM-DD
+                </small>
+
+            </div>
+
+            <!-- ERROR MESSAGE -->
+
+            <p class="error-msg" id="errorMsg" role="alert">
+                Invalid Student Number or Password.
+                Please check the required format.
+            </p>
+
+            <!-- LOGIN BUTTON -->
+
+            <button type="submit" class="login-button">
+
+                <span class="login-button-text">
+                    Sign in to TaskWise
+                </span>
+
+                <i class="login-button-arrow" data-lucide="arrow-right"></i>
+
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            Secure student access · <strong>TaskWise</strong>
+
+        </footer>
+
+    </section>
+
+</main>
+
+<script>
+
+// SHOW OR HIDE PASSWORD
+
+function togglePasswordVisibility() {
+
+    const passwordInput = document.getElementById("pass");
+    const toggleButton = document.getElementById("togglePassword");
+
+    if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+
+        toggleButton.innerHTML = '<i data-lucide="eye-off"></i>';
+
+        toggleButton.setAttribute("aria-label", "Hide password");
+        toggleButton.setAttribute("title", "Hide password");
+
+    } else {
+
+        passwordInput.type = "password";
+
+        toggleButton.innerHTML = '<i data-lucide="eye"></i>';
+
+        toggleButton.setAttribute("aria-label", "Show password");
+        toggleButton.setAttribute("title", "Show password");
+
+    }
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+}
+
+
+// VALIDATE STUDENT NUMBER AND PASSWORD
+
+function validateLogin(event) {
+
+    event.preventDefault();
+
+    const studentNumber = document.getElementById("SNumber").value.trim();
+    const password = document.getElementById("pass").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+
+    const studentNumberRegex = /^(2025|2026)-\d{4}-ICP$/;
+    const passwordRegex = /^ICPSJ\d{4}-\d{2}-\d{2}$/;
+
+    if (studentNumberRegex.test(studentNumber) && passwordRegex.test(password)) {
+
+        errorMsg.classList.remove("show");
+
+        // REDIRECT AFTER A SUCCESSFUL LOGIN
+
+        sessionStorage.setItem("loggedIn", "yes");
+        window.location.href = "./Home.html";
+
+    } else {
+
+        errorMsg.classList.add("show");
+
+    }
+
+}
+
+
+// LOAD LUCIDE ICONS
+
+if (window.lucide) {
+    lucide.createIcons();
+}
+
+</script>
+
+</body>
+</html>
